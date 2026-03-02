@@ -1,96 +1,175 @@
-# Next.js + Contentful Minimal Starter
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arreios Profissionais para Agricultores</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
-A minimal starter for building websites with Next.js and Contentful CMS.
+body{
+    background-color:#ffffff;
+    color:#3e2a1f;
+}
 
-**⚡ View demo:** [nextjs-contentful-starter.netlify.app](https://nextjs-contentful-starter.netlify.app/)
+header{
+    background:#4e342e;
+    padding:20px;
+    text-align:center;
+    color:white;
+}
 
-## Prerequisites
+header img{
+    max-width:150px;
+    margin-bottom:10px;
+}
 
-Before you begin, please make sure you have the following:
+.hero{
+    padding:60px 20px;
+    text-align:center;
+    background:#f5f1ed;
+}
 
-- [Netlify account](https://www.netlify.com/)
-- [Contentful account](https://www.contentful.com/)
-- GitHub, GitLab or Bitbucket account
-- Node v18+ or later
-- (optional) [nvm](https://github.com/nvm-sh/nvm) for Node version management.
+.hero h1{
+    font-size:36px;
+    margin-bottom:20px;
+}
 
-## Getting Started
+.hero p{
+    font-size:18px;
+    margin-bottom:30px;
+}
 
-### Clone this repository
+.btn{
+    background:#6d4c41;
+    color:white;
+    padding:15px 30px;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
 
-Fork and clone your repository, then run `npm install` in its root directory.
+.btn:hover{
+    background:#4e342e;
+}
 
-### Create Contentful Space
+.section{
+    padding:60px 20px;
+    max-width:1000px;
+    margin:auto;
+}
 
-After signing into Contentful, create a new space. 
+.section h2{
+    text-align:center;
+    margin-bottom:30px;
+}
 
-### Generate Management Token
+.benefits{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+}
 
-If you don't already have a management token (or _personal access token_), generate one. To do so, go into your new empty space, then:
+.card{
+    background:#f5f1ed;
+    padding:20px;
+    border-radius:8px;
+}
 
-1. Click _Settings_
-1. Choose _API Keys_
-1. Select the _Content management tokens_ tab
-1. Click the button to generate a new token
+.offer{
+    text-align:center;
+    background:#6d4c41;
+    color:white;
+    padding:50px 20px;
+}
 
-![Generate content management token](./docs/generate-mgmt-token.png)
+.offer h2{
+    margin-bottom:20px;
+}
 
-### Generate Preview & Delivery API Keys
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px 20px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
 
-From the same place you generated the management token, you can now generate API access keys.
+footer{
+    background:#4e342e;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
 
-1. Select the *content delivery / preview tokens* tab
-1. Choose *Add API key*
+@media(max-width:768px){
+    .hero h1{
+        font-size:28px;
+    }
+}
+</style>
+</head>
 
-### Set Environment Variables
+<body>
 
-In your project, duplicate `.env.example` to `.env`. 
+<header>
+    <!-- COLOQUE SUA LOGO AQUI -->
+    <img src="logo.png" alt="Logo da Empresa">
+    <h2>Arreios Profissionais</h2>
+</header>
 
-Fill in the values in the file based on the keys you've created. 
+<section class="hero">
+    <h1>Arreios Resistentes para o Dia a Dia no Campo</h1>
+    <p>Conforto para o cavalo, segurança para o agricultor e durabilidade que aguenta o trabalho pesado.</p>
+    <a href="https://wa.me/5599991846049" class="btn">Falar no WhatsApp</a>
+</section>
 
-Note: the Contentful space ID can be viewed and copied via *Settings->General Settings* in Contentful.
+<section class="section">
+    <h2>Por que escolher nossos arreios?</h2>
+    <div class="benefits">
+        <div class="card">
+            <h3>Couro de Alta Qualidade</h3>
+            <p>Material resistente, feito para durar anos no campo.</p>
+        </div>
+        <div class="card">
+            <h3>Conforto para o Animal</h3>
+            <p>Design pensado para não machucar e aumentar o rendimento.</p>
+        </div>
+        <div class="card">
+            <h3>Ideal para Agricultores</h3>
+            <p>Projetado especialmente para quem trabalha diariamente com cavalos.</p>
+        </div>
+    </div>
+</section>
 
-### Import Content
+<section class="offer">
+    <h2>Garanta já o seu arreio!</h2>
+    <p>Atendemos todo o Brasil. Enviamos para todas as plataformas de venda.</p>
+    <br>
+    <a href="https://wa.me/5599991846049" class="btn">Solicitar Orçamento</a>
+</section>
 
-Import the provided content models & content into Contentful by running the `import.js` script:
+<a href="https://wa.me/5599991846049" class="whatsapp-float">
+    WhatsApp
+</a>
 
-    npm run import
+<footer>
+    © 2026 - Todos os direitos reservados
+</footer>
 
-If the import fails to run, make sure that you've run `npm install` and that all keys in your `.env` file are set correctly.
-
-### Run the Website
-
-Run the Next.js development server:
-
-    npm run dev
-
-Visit [localhost:3000](http://localhost:3000) and you should see the example content you imported into your new Contentful space.
-
-### Deploy to Netlify
-
-To deploy your site to Netlify:
-
-1. Push your code to a Git repository (GitHub, GitLab, or Bitbucket)
-2. Log in to [app.netlify.com](https://app.netlify.com/)
-3. Click "Import from Git" or "Add new site"
-4. Select your repository
-5. Configure your build settings:
-   - Build command: `npm run build`
-   - Publish directory: `.next`
-6. Add your environment variables in the Netlify dashboard (Settings > Environment variables):
-   - `CONTENTFUL_SPACE_ID`
-   - `CONTENTFUL_DELIVERY_TOKEN`
-   - `CONTENTFUL_PREVIEW_TOKEN`
-7. Deploy your site
-
-## Next Steps
-
-Here are a few suggestions on what to do next:
-
-- Explore the [Contentful documentation](https://www.contentful.com/developers/docs/) to learn more about content modeling
-- Check out the [Next.js documentation](https://nextjs.org/docs) to understand the framework better
-- Learn about [Netlify deployment options](https://docs.netlify.com/)
-
-## Support
-
-If you get stuck along the way, get help in our [support forums](https://answers.netlify.com/).
+</body>
+</html>
